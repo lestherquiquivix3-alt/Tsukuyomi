@@ -1,0 +1,41 @@
+name: Build Tsukuyomi Plugin & Resource Pack
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build Plugin JAR
+        run: mvn -B package
+
+      - name: Set up Python & Generate Resource Pack
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow & Run Asset Generator
+        run: |
+          pip install pillow
+          python3 generate_pack.py
+
+      - name: Upload Plugin & Resource Pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tsukuyomi-1.21.11-Release
+          path: |
+            target/Tsukuyomi-1.0.0.jar
+            Tsukuyomi-ResourcePack-1.21.11.zip
