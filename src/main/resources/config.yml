@@ -1,0 +1,35 @@
+permissions:
+  admin: "tsukuyomi.admin"
+  use: "tsukuyomi.use"
+
+weapon:
+  base-damage: 9.0
+  attack-speed: -2.4
+  unbreakable: true
+  aura-particles: true
+
+rules:
+  ignore-creative: false
+
+abilities:
+  genjutsu:
+    cooldown-seconds: 60
+    duration-seconds: 15
+    damage-hearts: 2.0
+    radius: 12.0
+    block-non-health-consumables: true
+
+  tsukuyomi:
+    cooldown-seconds: 90
+    duration-seconds: 12
+    strength-seconds: 8
+    freeze-seconds: 4
+    damage-hearts: 3.0
+    radius: 12.0
+    dome-height: 12
+
+  passive:
+    hits-required: 10
+    bonus-damage-hearts: 2.0
+    speed-level: 5
+    speed-duration-seconds: 3
