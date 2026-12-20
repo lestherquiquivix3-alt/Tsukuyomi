@@ -1,0 +1,20 @@
+name: Tsukuyomi
+version: 1.0.0
+main: com.kingofdownlow.tsukuyomi.TsukuyomiPlugin
+api-version: '1.21'
+author: KingOfDownLow
+description: Tsukuyomi Sharingan Weapon Plugin
+
+commands:
+  tsukuyomi:
+    description: Manage Tsukuyomi weapon and configs
+    usage: /tsukuyomi <give|gui|config|reload>
+    aliases: [tsuku]
+
+permissions:
+  tsukuyomi.admin:
+    description: Access to /tsukuyomi give, gui, config, and reload
+    default: op
+  tsukuyomi.use:
+    description: Allows using the Tsukuyomi sword abilities
+    default: true
